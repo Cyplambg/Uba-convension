@@ -5,4 +5,6 @@ export const MONTHS_FR = [
 
 export const monthName = (m: number) => MONTHS_FR[m - 1] ?? "—";
 
-export const YEARS = Array.from({ length: 2030 - 2017 + 1 }, (_, i) => 2017 + i);
+// Génère un tableau d'années de 2000 à l'année actuelle + 10 ans
+const currentYear = new Date().getFullYear();
+export const YEARS = Array.from({ length: (currentYear + 10) - 2000 + 1 }, (_, i) => 2000 + i);

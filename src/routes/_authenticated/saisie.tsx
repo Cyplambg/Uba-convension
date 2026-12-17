@@ -64,7 +64,7 @@ function Saisie() {
             <Select value={String(year)} onValueChange={(v) => setYear(Number(v))}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent className="max-h-60">
-                {Array.from({ length: 2037 - 2015 + 1 }, (_, i) => 2015 + i).map((y) => (
+                {Array.from({ length: (new Date().getFullYear() + 10) - 2000 + 1 }, (_, i) => 2000 + i).map((y) => (
                   <SelectItem key={y} value={String(y)}>{y}</SelectItem>
                 ))}
               </SelectContent>
@@ -222,12 +222,12 @@ function SaisieMensuelle({ agencyId, year, month, setMonth, setYear }: { agencyI
   const monthName = (m: number) => MONTHS_FR[m - 1] ?? "";
 
   const goPrevMonth = useCallback(() => {
-    if (month <= 1) { if (year > 2015) { setYear(year - 1); setMonth(12); } }
+    if (month <= 1) { if (year > 2000) { setYear(year - 1); setMonth(12); } }
     else setMonth(month - 1);
   }, [month, year, setMonth, setYear]);
 
   const goNextMonth = useCallback(() => {
-    if (month >= 12) { if (year < 2037) { setYear(year + 1); setMonth(1); } }
+    if (month >= 12) { if (year < new Date().getFullYear() + 10) { setYear(year + 1); setMonth(1); } }
     else setMonth(month + 1);
   }, [month, year, setMonth, setYear]);
 

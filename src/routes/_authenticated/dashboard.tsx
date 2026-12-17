@@ -385,7 +385,7 @@ function Dashboard() {
                     <Select value={String(copySourceYear)} onValueChange={(v) => setCopySourceYear(Number(v))}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent className="max-h-60">
-                        {Array.from({ length: 2037 - 2015 + 1 }, (_, i) => 2015 + i).map((y) => (
+                        {Array.from({ length: (new Date().getFullYear() + 10) - 2000 + 1 }, (_, i) => 2000 + i).map((y) => (
                           <SelectItem key={y} value={String(y)}>{y}</SelectItem>
                         ))}
                       </SelectContent>
@@ -396,7 +396,7 @@ function Dashboard() {
                     <Select value={String(copyTargetYear)} onValueChange={(v) => setCopyTargetYear(Number(v))}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent className="max-h-60">
-                        {Array.from({ length: 2037 - 2015 + 1 }, (_, i) => 2015 + i).map((y) => (
+                        {Array.from({ length: (new Date().getFullYear() + 10) - 2000 + 1 }, (_, i) => 2000 + i).map((y) => (
                           <SelectItem key={y} value={String(y)}>{y}</SelectItem>
                         ))}
                       </SelectContent>
